@@ -1,3 +1,12 @@
+import {
+  OUTPUT_TESTS,
+  SIGN_OFF_STAGES,
+  STAGE0A_SENSOR_STEPS,
+  STAGE0B_AFTER_ID,
+  STAGE1_GROUPS,
+  STAGE2_GROUPS,
+} from "@/lib/checklist-stage-data";
+
 type CheckDefinition = {
   id: string;
   label: string;
@@ -243,6 +252,58 @@ export const STATIONS: readonly StationGroup[] = [
         terminals: "+P2-X10.11 -W970.1, +P2-X10.12 -W970.2",
         expected: "FALSE while pressed, TRUE when released",
       },
+      {
+        id: "station-7-slow",
+        reference: "-S971",
+        button: "SLOW",
+        address: "%I8.1:P",
+        terminals: "+P2-X10:12 -W970.2, +P2-X10:13 -W970.3",
+        expected: "TRUE while pressed, FALSE when released",
+      },
+    ],
+  },
+  {
+    number: "08",
+    location: "supply stand",
+    checks: [
+      {
+        id: "station-8-stop",
+        reference: "-S980",
+        button: "STOP",
+        address: "%I8.0:P",
+        terminals: "+P2-X10:15 -W980.1, +P2-X10:16 -W980.2",
+        expected: "FALSE while pressed, TRUE when released",
+      },
+      {
+        id: "station-8-slow",
+        reference: "-S981",
+        button: "SLOW",
+        address: "%I8.1:P",
+        terminals: "+P2-X10:16 -W980.2, +P2-X10:17 -W980.3",
+        expected: "TRUE while pressed, FALSE when released",
+      },
+    ],
+  },
+  {
+    number: "09",
+    location: "supply stand",
+    checks: [
+      {
+        id: "station-9-stop",
+        reference: "-S990",
+        button: "STOP",
+        address: "%I8.0:P",
+        terminals: "+P2-X10:19 -W990.1, +P2-X10:20 -W990.2",
+        expected: "FALSE while pressed, TRUE when released",
+      },
+      {
+        id: "station-9-slow",
+        reference: "-S991",
+        button: "SLOW",
+        address: "%I8.1:P",
+        terminals: "+P2-X10:20 -W990.2, +P2-X10:21 -W990.3",
+        expected: "TRUE while pressed, FALSE when released",
+      },
     ],
   },
 ];
@@ -251,5 +312,11 @@ export const CHECK_IDS = [
   ...PRE_START_CHECKS.map(({ id }) => id),
   BASELINE_CHECK.id,
   ...STATIONS.flatMap(({ checks }) => checks.map(({ id }) => id)),
+  ...STAGE0A_SENSOR_STEPS.map(({ id }) => id),
+  ...OUTPUT_TESTS.flatMap(({ pass1Id, pass2Id }) => [pass1Id, pass2Id]),
+  STAGE0B_AFTER_ID,
+  ...STAGE1_GROUPS.flatMap(({ steps }) => steps.map(({ id }) => id)),
+  ...STAGE2_GROUPS.flatMap(({ steps }) => steps.map(({ id }) => id)),
+  ...SIGN_OFF_STAGES.map(({ id }) => id),
 ];
 
