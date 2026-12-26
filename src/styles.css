@@ -962,3 +962,397 @@
     flex-wrap: wrap;
   }
 }
+
+.field-supplement-section {
+  scroll-margin-top: 20px;
+}
+
+.field-supplement-list,
+.field-record-list,
+.field-problem-list,
+.field-signoff-list,
+.field-reference-list {
+  display: grid;
+  gap: 12px;
+}
+
+.field-stage-step,
+.field-output-card,
+.field-signoff-row {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid oklch(0.91 0.016 252);
+  border-radius: 10px;
+  background: oklch(0.997 0.002 90);
+}
+
+.field-stage-step,
+.field-signoff-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px 16px;
+}
+
+.field-stage-step[data-complete="true"],
+.field-stage-after[data-complete="true"],
+.field-signoff-row[data-complete="true"] {
+  border-color: oklch(0.79 0.07 151);
+  background: oklch(0.988 0.012 151);
+}
+
+.field-stage-step-main,
+.field-output-card {
+  min-width: 0;
+}
+
+.field-stage-step-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.field-stage-step-title h3,
+.field-stage-step-title h4 {
+  margin: 2px 0 0;
+  color: var(--field-ink);
+  font-size: 0.91rem;
+  font-weight: 760;
+  line-height: 1.45;
+}
+
+.field-stage-step-title h4 {
+  font-size: 0.87rem;
+}
+
+.field-step-detail,
+.field-step-warning,
+.field-stage-instructions p,
+.field-test-group header p,
+.field-output-pass p,
+.field-stage-after p {
+  margin: 10px 0 0;
+  color: oklch(0.4 0.03 253);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.field-step-detail strong,
+.field-stage-instructions strong,
+.field-output-pass strong {
+  color: var(--field-ink);
+}
+
+.field-step-warning,
+.field-stage-warning {
+  padding: 11px 13px;
+  border-left: 3px solid var(--field-amber);
+  border-radius: 0 7px 7px 0;
+  background: oklch(0.982 0.02 88);
+  color: oklch(0.4 0.06 65);
+}
+
+.field-sensor-fields,
+.field-output-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+
+.field-sensor-field,
+.field-output-details > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: oklch(0.36 0.035 253);
+  font-size: 0.77rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.field-sensor-field .field-detail-label,
+.field-output-details .field-detail-label {
+  display: block;
+}
+
+.field-stage-instructions {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid oklch(0.88 0.045 79);
+  border-radius: 10px;
+  background: oklch(0.989 0.018 88);
+}
+
+.field-stage-instructions p {
+  margin: 0;
+}
+
+.field-output-card {
+  display: grid;
+  gap: 12px;
+}
+
+.field-output-details code,
+.field-watch-table code,
+.field-reference-table code {
+  color: var(--field-ink-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.field-output-passes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.field-output-pass {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--field-line);
+  border-radius: 8px;
+  background: white;
+}
+
+.field-output-pass p {
+  margin: 0;
+}
+
+.field-stage-after {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--field-line);
+  border-radius: 9px;
+  background: oklch(0.997 0.002 90);
+}
+
+.field-stage-after p {
+  margin: 0;
+  font-weight: 650;
+}
+
+.field-stage-wide {
+  margin: 0 0 16px;
+}
+
+.field-watch-table,
+.field-starting-position {
+  margin: 0 0 16px;
+  padding: 15px 16px;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: oklch(0.982 0.008 252);
+}
+
+.field-watch-table h3 {
+  margin: 0 0 10px;
+  color: var(--field-ink);
+  font-size: 0.85rem;
+}
+
+.field-watch-table ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.field-test-group + .field-test-group {
+  margin-top: 18px;
+}
+
+.field-test-group > header {
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.field-test-group > header h3 {
+  margin: 0;
+  color: var(--field-ink);
+  font-size: 0.98rem;
+}
+
+.field-test-group > header p {
+  margin-top: 4px;
+}
+
+.field-record-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(90px, 0.45fr) minmax(150px, 0.9fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 9px;
+  background: oklch(0.997 0.002 90);
+}
+
+.field-record-question {
+  color: var(--field-ink);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.field-record-source {
+  color: oklch(0.49 0.03 253);
+  font-size: 0.72rem;
+}
+
+.field-problem-row {
+  display: grid;
+  grid-template-columns: 34px repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: oklch(0.997 0.002 90);
+}
+
+.field-problem-number {
+  align-self: center;
+}
+
+.field-problem-fixed {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 7px;
+  color: oklch(0.42 0.035 253);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.field-problem-fixed input {
+  width: 17px;
+  height: 17px;
+  accent-color: oklch(0.52 0.12 151);
+}
+
+.field-signoff-row {
+  align-items: center;
+  grid-template-columns: minmax(150px, 1fr) auto minmax(130px, 0.8fr) minmax(145px, 0.8fr);
+}
+
+.field-signoff-row > strong {
+  color: var(--field-ink);
+  font-size: 0.84rem;
+}
+
+.field-reference-table {
+  overflow: hidden;
+  border: 1px solid var(--field-line);
+  border-radius: 10px;
+  background: white;
+}
+
+.field-reference-table summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  color: var(--field-ink);
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.field-reference-table summary span {
+  color: oklch(0.5 0.03 253);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.field-reference-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.79rem;
+}
+
+.field-reference-table th,
+.field-reference-table td {
+  padding: 9px 16px;
+  border-top: 1px solid var(--field-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.field-reference-table th {
+  color: oklch(0.47 0.025 253);
+  font-size: 0.67rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.field-page-footer {
+  margin-top: 22px;
+}
+
+@media (max-width: 760px) {
+  .field-stage-step,
+  .field-signoff-row {
+    gap: 10px 8px;
+    padding: 13px 11px;
+  }
+
+  .field-sensor-fields,
+  .field-output-details,
+  .field-output-passes,
+  .field-watch-table ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field-output-pass {
+    padding: 10px;
+  }
+
+  .field-stage-after {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .field-record-row,
+  .field-problem-row,
+  .field-signoff-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .field-problem-number,
+  .field-problem-fixed {
+    grid-column: 1;
+  }
+
+  .field-problem-number {
+    align-self: start;
+  }
+
+  .field-record-row {
+    gap: 7px;
+  }
+
+  .field-signoff-row .field-check-toggle {
+    justify-self: start;
+  }
+
+  .field-reference-table th,
+  .field-reference-table td {
+    padding: 8px 11px;
+  }
+}
