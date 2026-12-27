@@ -14,7 +14,7 @@ import {
   STAGE2_PREREQUISITE,
   type TestStep,
 } from "@/lib/checklist-stage-data";
-import type { ChecklistSession, ProblemRecord } from "@/lib/checklist-storage";
+import type { ChecklistSession } from "@/lib/checklist-storage";
 
 type SupplementProps = {
   session: ChecklistSession;
@@ -27,12 +27,14 @@ type SupplementProps = {
 };
 
 function SectionHeading({
+  headingId,
   number,
   kicker,
   title,
   description,
   count,
 }: {
+  headingId: string;
   number: string;
   kicker?: string;
   title: string;
@@ -47,7 +49,7 @@ function SectionHeading({
         </span>
         <div>
           {kicker && <p className="field-section-kicker">{kicker}</p>}
-          <h2 className="field-section-title">{title}</h2>
+          <h2 className="field-section-title" id={headingId}>{title}</h2>
           {description && <p className="field-section-description">{description}</p>}
         </div>
       </div>
@@ -72,6 +74,7 @@ function CheckToggle({
       <input
         aria-label={`Mark ${label} OK`}
         checked={checked}
+        id={id}
         onChange={(event) => onChange(event.currentTarget.checked)}
         type="checkbox"
       />
@@ -168,6 +171,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count={`${STAGE0A_SENSOR_STEPS.length} checks`}
           description="With the CPU in STOP, read each direct module value ending in :P."
+          headingId="sensor-heading"
           kicker="Inputs · CPU in STOP · continued"
           number="0A"
           title="Switches and sensors"
@@ -216,6 +220,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count={`${OUTPUT_TESTS.length * 2 + 1} checks`}
           description="Use the supplied force/peripheral-output method. Keep the two motor tests separate."
+          headingId="stage-0b-heading"
           kicker="Outputs · CPU in STOP"
           number="0B"
           title="Stage 0B — Outputs"
@@ -256,7 +261,9 @@ export function FieldTestSupplement({
                   />
                 </div>
               </div>
-              {output.detail && <p className="field-step-warning">{output.detail}</p>}
+              {"detail" in output && output.detail && (
+                <p className="field-step-warning">{output.detail}</p>
+              )}
               <NotesField
                 id={`${output.id}-notes`}
                 label={`Stage 0B ${output.output}`}
@@ -281,6 +288,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count={`${stage1Count} checks`}
           description="CPU in RUN; drive breakers stay OFF and motor breakers -Q88 / -Q89 ON. Work with no beam on the take-up arms."
+          headingId="stage-1-heading"
           kicker="Logic · CPU in RUN · drives OFF"
           number="01"
           title="Stage 1 — Logic"
@@ -307,6 +315,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count={`${stage2Count} checks`}
           description="These checks are for later, only after the drives are commissioned."
+          headingId="stage-2-heading"
           kicker="With drives · later"
           number="02"
           title="Stage 2 — With drives"
@@ -326,6 +335,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count={`${RECORD_FIELDS.length} values`}
           description="Measurements and unknowns only the machine can answer."
+          headingId="records-heading"
           number="R"
           title="Record — machine values"
         />
@@ -350,6 +360,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count="6 entries"
           description="Write down what failed and what was done; do not work around a mismatch."
+          headingId="problems-heading"
           number="!"
           title="Problems found"
         />
@@ -382,6 +393,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count={`${SIGN_OFF_STAGES.length} stages`}
           description="Record the person and date for each completed stage."
+          headingId="signoff-heading"
           number="✓"
           title="Sign-off"
         />
@@ -416,6 +428,7 @@ export function FieldTestSupplement({
         <SectionHeading
           count={`${REFERENCE_TABLES.length} tables`}
           description="Read straight from the program's data-block comments, the same text the panel shows."
+          headingId="references-heading"
           number="REF"
           title="Reference — what the numbers mean"
         />

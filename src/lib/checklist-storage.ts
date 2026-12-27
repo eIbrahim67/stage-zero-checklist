@@ -47,8 +47,6 @@ const checklistSessionSchema = z.object({
 
 export type ChecklistSession = z.infer<typeof checklistSessionSchema>;
 
-export type ChecklistSession = z.infer<typeof checklistSessionSchema>;
-
 export function createEmptyChecklistSession(): ChecklistSession {
   return {
     details: {
